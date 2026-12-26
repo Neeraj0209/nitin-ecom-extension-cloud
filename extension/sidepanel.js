@@ -17,8 +17,8 @@ import { activateWithOtp, getLicenseStatus } from './shared/license.js';
 const root = document.getElementById('root');
 const IS_WINDOW_MODE = new URLSearchParams(window.location.search).get('mode') === 'window';
 
-const CONTACT_PHONE = '9171350367';
-const WHATSAPP_NUMBER = '919171350367';
+const CONTACT_PHONE = '9171350369';
+const WHATSAPP_NUMBER = '919171350369';
 const UPI_ID = '7415851964-5@ybl';
 const UPI_QR_PATH = 'assets/upi-qr.jpg';
 
