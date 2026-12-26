@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "@nitin_ecom",
+  "version": "2.0.0",
+  "description": "Meesho & Flipkart catalog automation with online PC-locked OTP licensing.",
+  "permissions": ["storage", "scripting", "sidePanel", "tabs"],
+  "host_permissions": [
+    "*://supplier.meesho.com/*",
+    "*://seller.flipkart.com/*",
+    "https://nitin-ecom-otp-panel.adminnnn.workers.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "@nitin_ecom"
+  },
+  "commands": {
+    "open-profit-calculator": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K"
+      },
+      "description": "Open the profit calculator overlay"
+    },
+    "toggle-dark-mode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+D"
+      },
+      "description": "Toggle Meesho page dark mode helpers"
+    },
+    "open-shortcut-help": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H"
+      },
+      "description": "Open shortcut help"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://supplier.meesho.com/*", "*://seller.flipkart.com/*"],
+      "js": ["content/content.bundle.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

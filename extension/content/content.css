@@ -1,0 +1,121 @@
+.nitin-ecom-capture-outline {
+  outline: 2px solid #8b5cf6 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22) !important;
+  cursor: crosshair !important;
+}
+
+.nitin-ecom-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483647;
+  min-width: 240px;
+  max-width: 360px;
+  padding: 13px 16px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 14px;
+  background: rgba(12, 12, 22, 0.96);
+  color: #f5f5fa;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  font: 600 13px/1.4 "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.nitin-ecom-stats-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2147483000;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 16px;
+  margin: 0;
+  background: linear-gradient(90deg, rgba(13, 13, 24, 0.97), rgba(30, 18, 52, 0.97));
+  border-bottom: 1px solid rgba(139, 92, 246, 0.35);
+  color: #f5f5fa;
+  font: 600 12px/1.4 "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.nitin-ecom-overlay-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 2147483647;
+  width: 320px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: #13131f;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+  color: #f5f5fa;
+  font: 500 13px/1.5 "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.nitin-ecom-overlay-panel h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.nitin-ecom-overlay-panel label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  color: #a4a6be;
+}
+
+.nitin-ecom-overlay-panel input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #0d0d17;
+  color: #f5f5fa;
+}
+
+.nitin-ecom-overlay-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.nitin-ecom-overlay-actions button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nitin-ecom-overlay-actions button:first-child {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: #ffffff;
+}
+
+.nitin-ecom-overlay-actions button:last-child {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f5fa;
+}
+
+.nitin-ecom-shortcut-list {
+  display: grid;
+  gap: 10px;
+}
+
+.nitin-ecom-shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nitin-ecom-shortcut-item kbd {
+  padding: 5px 8px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 9px;
+  background: rgba(139, 92, 246, 0.16);
+  color: #c4b5fd;
+  font: 700 11.5px/1 "SFMono-Regular", Consolas, monospace;
+}
