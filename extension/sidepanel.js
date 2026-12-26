@@ -17,6 +17,18 @@ import { activateWithOtp, getLicenseStatus } from './shared/license.js';
 const root = document.getElementById('root');
 const IS_WINDOW_MODE = new URLSearchParams(window.location.search).get('mode') === 'window';
 
+const CONTACT_PHONE = '9171350367';
+const WHATSAPP_NUMBER = '919171350367';
+const UPI_ID = '7415851964-5@ybl';
+const UPI_QR_PATH = 'assets/upi-qr.jpg';
+
+function openWhatsAppSupport(deviceCode = '') {
+  const text = deviceCode
+    ? `Hi, I need an activation OTP for @nitin_ecom extension.\nDevice Code: ${deviceCode}`
+    : 'Hi, I need support for @nitin_ecom extension.';
+  openExternalUrl(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`);
+}
+
 const defaultSettings = {
   profiles: {},
   defaults: {},
@@ -705,13 +717,45 @@ function renderLoadingShell() {
 
 function renderBrandHeader(chipLabel = null) {
   return h('header', { class: 'brand-header' }, [
-    h('div', { class: 'brand-title-block' }, [
-      h('p', { class: 'brand-mark' }, EXTENSION_NAME),
-      h('p', { class: 'brand-subtitle' }, EXTENSION_SUBTITLE),
+    h('div', { class: 'brand-left' }, [
+      h('img', { class: 'brand-icon-img', src: 'icons/icon48.png', alt: '@nitin_ecom icon' }),
+      h('div', { class: 'brand-title-block' }, [
+        h('p', { class: 'brand-mark' }, EXTENSION_NAME),
+        h('p', { class: 'brand-subtitle' }, EXTENSION_SUBTITLE),
+      ]),
     ]),
     chipLabel
       ? h('span', { class: 'brand-chip' }, [h('span', { class: 'status-dot' }), chipLabel])
       : null,
+  ]);
+}
+
+function renderContactCard(deviceCode = '') {
+  return h('div', { class: 'contact-box' }, [
+    h('div', { class: 'contact-info' }, [
+      h('strong', {}, 'For Activation Key Contact'),
+      h('span', { class: 'contact-number' }, CONTACT_PHONE),
+    ]),
+    h('div', { class: 'contact-actions' }, [
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'copy-button small',
+          onclick: () => copyText(CONTACT_PHONE, 'Contact number copied!'),
+        },
+        'Copy',
+      ),
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'wa-button',
+          onclick: () => openWhatsAppSupport(deviceCode),
+        },
+        'WhatsApp',
+      ),
+    ]),
   ]);
 }
 
@@ -721,15 +765,19 @@ function renderActivationScreen() {
   return h('div', { class: 'shell' }, [
     renderBrandHeader('Locked'),
     h('div', { class: 'activation-card' }, [
-      h('div', { class: 'activation-lock' }, '\u2726'),
-      h('h1', {}, isMismatch ? 'New PC Detected' : 'Activate Extension'),
-      h(
-        'p',
-        {},
-        isMismatch
-          ? 'This extension was copied or moved from another PC. Send the Device Code below to get a new OTP for this PC.'
-          : 'This tool is locked to one PC. Share your Device Code below to receive your lifetime activation OTP.',
-      ),
+      h('div', { class: 'activation-top' }, [
+        h('div', { class: 'activation-lock' }, '\u2726'),
+        h('div', {}, [
+          h('h1', {}, isMismatch ? 'New PC Detected' : 'Activate Extension'),
+          h(
+            'p',
+            {},
+            isMismatch
+              ? 'Copied from another PC — enter a fresh OTP for this PC.'
+              : 'Enter your one-time OTP to unlock Meesho & Flipkart.',
+          ),
+        ]),
+      ]),
       h('label', { class: 'field' }, [
         h('span', {}, 'Your Device Code'),
         h('div', { class: 'code-row' }, [
@@ -780,13 +828,44 @@ function renderActivationScreen() {
       h('div', { class: 'trust-grid' }, [
         h('div', {}, [
           h('strong', {}, 'One-Time PC Lock'),
-          h('span', {}, 'Each OTP activates once and stays locked to this PC only.'),
+          h('span', {}, 'Locked strictly to this PC only.'),
         ]),
         h('div', {}, [
-          h('strong', {}, 'Cloud Verified'),
-          h('span', {}, 'Supports Lifetime, 1-day, 7-day, 30-day, and 1-year plans.'),
+          h('strong', {}, 'Instant Activation'),
+          h('span', {}, 'Pay via UPI and get OTP on WhatsApp.'),
         ]),
       ]),
+    ]),
+    h('div', { class: 'payment-card' }, [
+      h('div', { class: 'payment-header' }, [
+        h('h2', {}, 'Get Activation Key / Pay'),
+        h('span', { class: 'upi-pill' }, 'UPI Instant'),
+      ]),
+      renderContactCard(state.view.deviceCode),
+      h('div', { class: 'qr-frame' }, [
+        h('img', {
+          class: 'qr-image',
+          src: UPI_QR_PATH,
+          alt: 'UPI Payment QR Code - ATTITUDE POINT',
+        }),
+      ]),
+      h('div', { class: 'upi-id-row' }, [
+        h('span', { class: 'upi-id-text' }, UPI_ID),
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'copy-button small',
+            onclick: () => copyText(UPI_ID, 'UPI ID copied!'),
+          },
+          'Copy UPI',
+        ),
+      ]),
+      h(
+        'p',
+        { class: 'payment-note' },
+        `After payment, send the screenshot + Device Code on WhatsApp (${CONTACT_PHONE}) to get your OTP.`,
+      ),
     ]),
   ]);
 }
@@ -1145,6 +1224,10 @@ function renderMoreTab() {
           ),
         ]),
       ]),
+    ]),
+    h('article', { class: 'settings-card' }, [
+      h('div', { class: 'settings-heading' }, [h('h2', {}, 'Support & Renewal')]),
+      h('div', { style: 'margin-top:10px' }, [renderContactCard(state.view.deviceCode)]),
     ]),
     h('article', { class: 'settings-card' }, [
       h('div', { class: 'settings-heading' }, [h('h2', {}, 'Profile Backup')]),
