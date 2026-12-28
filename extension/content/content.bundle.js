@@ -822,14 +822,7 @@
     }
 
     if (isTickControl(node)) {
-      const checked = isControlChecked(node);
-      if (
-        (node instanceof HTMLInputElement && node.type === 'radio') ||
-        (node instanceof Element && node.getAttribute('role') === 'radio')
-      ) {
-        return checked ? 'true' : '';
-      }
-      return checked ? 'true' : 'false';
+      return isControlChecked(node) ? 'true' : 'false';
     }
 
     if (node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement || node instanceof HTMLSelectElement) {
@@ -1489,7 +1482,7 @@
           wrapperHtml: node.closest('[class*="AttributeItemFormElementWrapper"]')?.outerHTML?.slice(0, 400),
         });
       }
-      if (!value || (isTickControl(node) && value !== 'true')) {
+      if (!value && !isTickControl(node)) {
         continue;
       }
 
@@ -2068,7 +2061,19 @@
 
       if (isTickControl(node)) {
         const desired = field.value === 'true';
+        const isRadio =
+          (node instanceof HTMLInputElement && node.type === 'radio') ||
+          (node instanceof Element && node.getAttribute('role') === 'radio');
         const currentlyChecked = isControlChecked(node);
+
+        // Radio buttons switch when the 'true' option in the same group is clicked;
+        // clicking a radio cannot uncheck itself in HTML/ARIA.
+        if (isRadio && !desired) {
+          skipped += 1;
+          unchanged += 1;
+          continue;
+        }
+
         if (currentlyChecked !== desired) {
           const rect = node.getBoundingClientRect();
           const clickTarget = rect.width > 0 && rect.height > 0 ? node : node.closest('label') ?? node;
@@ -2079,6 +2084,7 @@
           filled += 1;
         } else {
           skipped += 1;
+          unchanged += 1;
         }
         continue;
       }
@@ -2384,7 +2390,13 @@
       },
     });
 
-    toast(value ? `Captured ${selector}: ${String(value).slice(0, 40)}` : `Captured ${selector} (empty — no tags detected)`);
+    toast(
+      isTickControl(target)
+        ? `Captured ${selector}: ${value === 'true' ? 'Ticked' : 'Unticked'}`
+        : value
+          ? `Captured ${selector}: ${String(value).slice(0, 40)}`
+          : `Captured ${selector} (empty — no tags detected)`,
+    );
     await chrome.runtime.sendMessage({ type: 'CAPTURE_COMPLETED' });
     clearCaptureMode();
   }

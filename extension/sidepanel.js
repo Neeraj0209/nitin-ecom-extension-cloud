@@ -730,10 +730,10 @@ function renderBrandHeader(chipLabel = null) {
   ]);
 }
 
-function renderContactCard(deviceCode = '') {
+function renderContactCard(deviceCode = '', headingText = 'For Activation Key Contact') {
   return h('div', { class: 'contact-box' }, [
     h('div', { class: 'contact-info' }, [
-      h('strong', {}, 'For Activation Key Contact'),
+      h('strong', {}, headingText),
       h('span', { class: 'contact-number' }, CONTACT_PHONE),
     ]),
     h('div', { class: 'contact-actions' }, [
@@ -1204,30 +1204,10 @@ function renderMoreTab() {
       state.view.expiresAt
         ? h('p', { class: 'section-hint', style: 'margin-top:8px' }, `Expires: ${new Date(state.view.expiresAt).toLocaleDateString()}`)
         : null,
-      h('label', { class: 'field' }, [
-        h('span', {}, 'Device Code (Locked to this PC)'),
-        h('div', { class: 'code-row' }, [
-          h('input', {
-            type: 'text',
-            readonly: true,
-            value: state.view.deviceCode,
-            onclick: (e) => e.target.select(),
-          }),
-          h(
-            'button',
-            {
-              type: 'button',
-              class: 'copy-button',
-              onclick: () => copyText(state.view.deviceCode, 'Device Code copied!'),
-            },
-            'Copy',
-          ),
-        ]),
-      ]),
     ]),
     h('article', { class: 'settings-card' }, [
       h('div', { class: 'settings-heading' }, [h('h2', {}, 'Support & Renewal')]),
-      h('div', { style: 'margin-top:10px' }, [renderContactCard(state.view.deviceCode)]),
+      h('div', { style: 'margin-top:10px' }, [renderContactCard('', 'Need Help? Contact Support')]),
     ]),
     h('article', { class: 'settings-card' }, [
       h('div', { class: 'settings-heading' }, [h('h2', {}, 'Profile Backup')]),
